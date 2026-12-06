@@ -2,7 +2,7 @@ import time, os, shutil
 from appium import webdriver
 from typing import Any, Dict
 from appium.options.common import AppiumOptions
-from appium.webdriver.common.touch_action import TouchAction
+
 
 def setup_appium():
     caps:Dict[str, Any] = {
@@ -27,8 +27,7 @@ def setup_appium():
     time.sleep(10)
     for i in range(8):  
         # Scroll down
-        touch = TouchAction(driver)
-        touch.press(x=500, y=1000).move_to(x=500, y=500).release().perform()
+        driver.swipe(500, 1000, 500, 500, duration=300)
 
         # Take a screenshot
         driver.get_screenshot_as_file(f"screenshot{i}.png")
